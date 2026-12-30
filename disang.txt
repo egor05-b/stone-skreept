@@ -1,0 +1,30 @@
+?foe = dysangelos
+  ?foe = phase1 & foe.distance <= 5
+    activate potion
+    equipR mask
+    ?(time/16)%5 = 0
+      equipL ice sword
+    :?(time/16)%5 = 1
+      equipL vigor sword
+    :?(time/16)%5 = 2
+      equipL fire sword
+    :?(time/16)%5 = 3
+      equipL poison sword
+    :?(time/16)%5 = 4
+      equipL aether sword
+ 
+  ?foe = one with the elements
+    ?foe = poison
+      equipR ice sword
+    ?foe = fire
+      equipR ae sword
+    ?foe = vigor
+      equipR po sword
+    ?foe = ice
+      equipR fire sword
+    ?foe = aether
+      equipR vigor
+
+  ?foe = phase3 & foe.state = 115 & foe.time > 48
+    equipR mind
+    equipL ice wand

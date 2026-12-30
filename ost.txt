@@ -1,0 +1,113 @@
+?loc = boiling mine&foe.distance < 19
+^ |!bomb cart |! bronze
+  equip ther staff
+
+
+?foe = bomb cart
+  equip repeating
+
+?foe = stone scarab
+  equip stone staff
+
+?foe=nagaraja&foe.distance <= 25
+  ?foe.state=112&foe.time=45
+    equipL mind
+  :
+    equipL ice.v3
+    equipR ice.v1 
+?foe.distance < 10
+  ?foe = acronian_cultist
+    equipL ice.v1
+    equiPR ice.v3
+?foe = Cult Guard
+^ | foe = Poison Adept
+^ | foe = The Bell Ringer
+^ | foe = Cult Marksman
+^ | foe = Cult Sorcerer
+^ | foe = Worm Rider
+^ | foe = Ground Serpent
+^ | foe = Serpent Handler
+^ | foe = Acronian Cultist
+  equipL ice 
+  equipR ice.v2
+
+
+?loc = temple&foe.distance > 24
+  equip mask
+  equipL trisk
+?pickup.distance < 23
+  equipL star
+
+?loc = temple
+  activate potion
+
+?item.GetCooldown(＂mask＂) <= 0
+ ?foe.distance = 19
+  ?foe.count > 5
+    equip mask
+    activate R
+
+?loc = mushroom forest&foe.distance <= 20
+  equipL poison wand
+  equipR uy
+  
+?loc = mushroom forest
+  // 1. Мистер Пухл
+  ?foe = puff
+    ?foe.distance <= 6
+      equip repeating crossbow
+  // 2. Улитки с броней
+  :?foe = snail&foe.armor > 0&foe.distance < 16
+    equip repeating crossbow
+?foe = morel
+  equipL  vigor
+  equipR poison
+
+?foe = booo&foe.distance <= 12
+  equipL w
+  equipR w 18 vigor
+
+?foe = skeletimmy
+  equipL w
+  equipR w 18
+          
+?foe = Hrímnir&foe.distance <= 11
+  activate potion
+  equip mask
+  ?(time/16)%5 = 0
+     equipL ice.v1
+  :?(time/16)%5 = 1
+     equipL vigor sword
+  :?(time/16)%5 = 2
+    equipL fire sword
+  :?(time/16)%5 = 3
+      equipL poison sword
+  :?(time/16)%5 = 4
+      equipL aether sword
+
+
+?foe.distance <= 12
+ ?foe = Ice Elemental
+ ^ | foe = Elder Ice Elemental
+ ^ | foe = Ice Wall
+ ^ | foe = Ice Pillar
+ ^ | foe = Ki Eater
+ ^ | foe = Ki Gobbler
+ ^ | foe = Ki Slurper
+ ^ | foe = Giant Ice
+ ^ | foe = Giant Ice Elemental
+   equip ther
+
+?foe = boo&foe.distance < 19
+  equipL ice
+  equipR ice.v2
+?foe = bigboo&foe.distance < 19
+  equipL vigor wand
+  equipR +18
+?loc = caves&foe.distance < 19
+  equipL ice
+  equipR ice.v2
+   activate r
+?foe = pallas
+  equipL ice 
+  equipR w

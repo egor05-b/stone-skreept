@@ -1,0 +1,37 @@
+?item.GetCooldown(＂mask＂) > 0
+  >`-1,13,#@(item.GetCooldown(＂mask＂)/30)@
+?item.GetCooldown(＂mask＂) <= 0
+  >`-1,13,#((}
+
+?item.GetCooldown(＂mind＂) > 0
+  >`-1,14,#@(item.GetCooldown(＂mind＂)/30)@
+?item.GetCooldown(＂mind＂) <= 0
+  >`-1,14,#<<
+
+?item.GetCooldown(＂blade＂) > 0
+  >`-1,15,@(item.GetCooldown(＂blade＂)/30)@
+?item.GetCooldown(＂blade＂) <= 0
+  >`-1,15,#=/
+
+?item.GetCooldown(＂dash＂) > 0
+  >`-1,12,@(item.GetCooldown(＂dash＂)/30)@
+?item.GetCooldown(＂dash＂) <= 0
+  >`-1,12,#(>
+
+?item.GetCooldown(＂skeleton_arm＂) > 0
+  >`-1,16,@(item.GetCooldown(＂skeleton_arm＂)/30)@
+?item.GetCooldown(＂skeleton_arm＂) <= 0
+  >`-1,16,#--=
+
+>`-1,20,#~ @time@    
+>`-1,21,#() @foe.distance@
+>`-1,22,#=- @foe.state@
+>`-1,23,#: @foe.time@
+>h-1,-1,ascii
+
+
+└#┘
+
+asciiend
+
+  

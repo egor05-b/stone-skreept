@@ -1,0 +1,102 @@
+?pos.x = 24
+  equip quarterstaff
+  activate R
+
+?hp < 12
+  activate potion
+
+var tWait = 0
+?loc.begin | loc.loop
+  tWait = 0
+
+?tWait > 0
+  tWait--
+  equipR fire talisman
+:?summon.count = 0 & item.CanActivate()
+  equipR fire talisman
+  activate R
+  tWait = 35
+:?foe.distance > 2
+  equipL triskelion
+  equipR co
+ 
+?pickup.distance <= 5
+  equipL star
+
+// --- 3. БЛИЖНИЙ БОЙ ---
+?foe.distance <= 16
+  equipR рывок
+
+?foe.distance <= 10
+  ?foe = acronian scout | foe.armor <= 0 | !loc = temple
+    equipL moon
+    ?item.right.state = 3
+      equipR sword
+    ?(foe.time/16)%5 = 0
+      equipR ice.v1
+    ?(foe.time/16)%5 = 1
+      equipR vigor sword
+    ?(foe.time/16)%5 = 2
+      equipR fire sword
+    ?(foe.time/16)%5 = 3
+      equipR poison sword
+    ?(foe.time/16)%5 = 4
+      equipR aether sword
+  :?foe = acronian
+    ?item.right.state = 3
+      equipR sword
+    :
+      equip heavy hammer
+      activate r
+  :
+    equipL moon
+    ?item.right.state = 3
+      equipR sword
+    ?(time/16)%5 = 0
+      equipR ice.v1
+    :?(time/16)%5 = 1
+      equipR vigor sword
+    :?(time/16)%5 = 2
+      equipR fire sword
+    :?(time/16)%5 = 3
+      equipR poison sword
+    :?(time/16)%5 = 4
+      equipR aether sword
+
+// --- 4. ДИСТАНЦИЯ И ЛОКАЦИИ ---
+  ?foe = stone scarab
+    equip stone staff
+
+?foe.distance <= 19
+  ?foe = huge mosquito | foe = wasp | foe = wasp nest
+    equip repeating
+
+?foe = bomb cart
+  equip repeating
+
+// --- 5. СПЕЦ. ВРАГИ И БОССЫ ---
+?foe = bronze guardian
+  equip repeating
+  ?foe.state = 32 & foe.time > 25
+    equip mind
+
+?foe = poena
+  ?foe.time = 110
+    activate potion
+  ?foe.state = 32 & foe.time >= 30 & foe.time <= 35 & item.GetCooldown("mind") <= 0
+    equipL mind
+  :
+    equip repeating crossbow
+
+// --- 6. ЗЕЛЬЯ НА СТАРТЕ ---
+?loc.begin
+  ?loc = boiling mine 
+    brew tar
+  ?loc = rocky
+    brew stone + bronze
+  ?loc = mushroom forest | loc = temple
+    brew wood + tar
+  ?loc = deadwood
+    brew stone + bronze
+  ?loc = icy ridge
+    brew wood + bronze
